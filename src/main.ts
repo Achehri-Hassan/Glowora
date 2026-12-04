@@ -206,7 +206,7 @@ const products: Product[] = [
     oldPrice: 69.99,
     rating: 4.8,
     reviews: '1.2k',
-    image: 'src/assets/products/perfume.webp',
+    image: 'assets/products/perfume.webp',
     bestSeller: true,
   },
   {
@@ -218,7 +218,7 @@ const products: Product[] = [
     oldPrice: 34.99,
     rating: 4.7,
     reviews: '856',
-    image: 'src/assets/products/lipstick.webp',
+    image: 'assets/products/lipstick.webp',
     bestSeller: false,
   },
   {
@@ -230,7 +230,7 @@ const products: Product[] = [
     oldPrice: 44.99,
     rating: 4.9,
     reviews: '723',
-    image: 'src/assets/products/cream.webp',
+    image: 'assets/products/cream.webp',
     bestSeller: true,
   },
   {
@@ -242,7 +242,7 @@ const products: Product[] = [
     oldPrice: 39.99,
     rating: 4.8,
     reviews: '631',
-    image: 'src/assets/products/palette.webp',
+    image: 'assets/products/palette.webp',
     bestSeller: true,
   },
 
