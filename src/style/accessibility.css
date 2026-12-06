@@ -1,0 +1,20 @@
+/* ================================================================
+   ACCESSIBILITY  –  reduced motion (keep this file LAST)
+   ================================================================ */
+@media (prefers-reduced-motion: reduce) {
+  .petal {
+    animation: none;
+  }
+  .shop__petals {
+    display: none;
+  }
+  .reveal {
+    opacity: 1;
+  }
+  .thanks__badge-wrap::before {
+    animation: none;
+  }
+  * {
+    transition: none !important;
+  }
+}

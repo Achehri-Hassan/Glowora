@@ -1,0 +1,651 @@
+/* ================================================================
+   HERO  –  header, navigation, hero banner, features bar, video dialog
+   (the header lives inside the hero section)
+   ================================================================ */
+/* ================= HERO ================= */
+.hero {
+  position: relative;
+  min-height: max(100svh, 760px);
+  overflow: hidden;
+  isolation: isolate;
+  background: radial-gradient(
+    120% 90% at 20% 15%,
+    #fff3f1 0%,
+    #fde4e5 55%,
+    #fbd4da 100%
+  );
+}
+
+/* ---------- background layers ---------- */
+.bg-silk {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.bg-marble {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 12%;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255, 245, 245, 0) 0%,
+      #fdf0ee 38%,
+      #f8e0e1 100%
+    ),
+    repeating-linear-gradient(
+      115deg,
+      rgba(200, 150, 160, 0.12) 0 2px,
+      transparent 2px 90px
+    );
+}
+
+/* ---------- stage (blob + images + silk + petals) ---------- */
+.hero__stage {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.stage-shapes {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.stage-shapes {
+  z-index: 0;
+}
+
+
+.hero__woman {
+  position: absolute;
+  right: -12%;
+  bottom: 9%;
+  width: 80%; 
+  height: 80%;
+  object-fit: contain; 
+  object-position: center bottom;
+  z-index: 3;
+}
+
+.petal--1 {
+  top: 10%;
+  left: 55.5%;
+  width: 3.4%;
+  --r: -25deg;
+  --t: 8s;
+}
+.petal--2 {
+  top: 20%;
+  left: 44%;
+  width: 6%;
+  --r: -22deg;
+  --t: 9s;
+  --delay: -2s;
+}
+.petal--3 {
+  top: 54%;
+  left: 40%;
+  width: 2%;
+  --r: 30deg;
+  --t: 6.5s;
+  --delay: -1s;
+}
+.petal--4 {
+  top: 61%;
+  left: 35.5%;
+  width: 2.6%;
+  --r: -50deg;
+  --t: 7.5s;
+  --delay: -3s;
+}
+.petal--5 {
+  top: 14%;
+  left: 94%;
+  width: 3.8%;
+  --r: 28deg;
+  --t: 8.5s;
+  --delay: -4s;
+}
+.petal--6 {
+  top: 43%;
+  left: 94.5%;
+  width: 3.6%;
+  --r: -30deg;
+  --t: 7s;
+  --delay: -2.5s;
+}
+.petal--7 {
+  top: 56%;
+  left: 91.5%;
+  width: 5.4%;
+  --r: 20deg;
+  --t: 9.5s;
+  --delay: -5s;
+}
+
+/* ---------- HEADER ---------- */
+.header {
+  position: absolute;
+  inset: 0 0 auto 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 28px var(--pad-x);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.logo span {
+  font-family: var(--serif);
+  font-size: 2.5rem;
+  font-weight: 500;
+  color: #3b0a1d;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(0px, 0.8vw, 14px);
+  margin-inline: auto;
+}
+.nav__link {
+  position: relative;
+  padding: 12px 26px;
+  font-weight: 500;
+  font-size: 1.15rem;
+  border-radius: 999px;
+  color: var(--ink);
+  transition: color 0.2s ease;
+}
+.nav__link:hover {
+  color: var(--crimson);
+}
+.nav__link.is-active {
+  color: #fff;
+  background: linear-gradient(180deg, #9a1a42, #6d0c2b);
+  box-shadow: 0 10px 22px rgba(110, 10, 45, 0.3);
+}
+.nav__link.is-active::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -13px;
+  width: 44px;
+  height: 3px;
+  border-radius: 3px;
+  transform: translateX(-50%);
+  background: var(--wine);
+}
+
+.header__actions {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+.icon-btn {
+  position: relative;
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+}
+.badge {
+  position: absolute;
+  top: -5px;
+  right: -9px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  display: grid;
+  place-items: center;
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: #fff;
+  background: var(--crimson);
+  border-radius: 999px;
+}
+.badge[hidden] {
+  display: none;
+}
+
+.menu-toggle {
+  display: none;
+  width: 32px;
+  height: 26px;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.menu-toggle span {
+  display: block;
+  height: 2px;
+  background: var(--wine-dark);
+  border-radius: 2px;
+}
+
+/* ---------- HERO TEXT ---------- */
+.hero__content {
+  position: relative;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: min(46vw, 760px);
+  padding: clamp(130px, 17vh, 170px) 0 150px var(--pad-x);
+  padding-left: clamp(20px, 6.9vw, 120px);
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 26px;
+  font-weight: 500;
+  font-size: 1.1rem;
+  color: var(--ink);
+  border: 1.5px solid #f0a7b6;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.4);
+}
+
+.hero__title {
+  margin: 28px 0 22px;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(2.6rem, 5.2vw, 5.6rem);
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+.hero__title .line {
+  display: block;
+}
+.hero__title .script {
+  display: block;
+  margin: 0.02em 0 0 -0.1em;
+  font-family: var(--script);
+  font-weight: 400;
+  font-size: 1.42em;
+  line-height: 0.95;
+  letter-spacing: 0;
+  color: var(--crimson);
+  white-space: nowrap;
+}
+
+.hero__desc {
+  position: relative;
+  max-width: 30ch;
+  padding-bottom: 26px;
+  font-size: clamp(1rem, 1.3vw, 1.35rem);
+  line-height: 1.5;
+  color: var(--text);
+}
+.hero__desc::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 6px;
+  width: 58px;
+  height: 2px;
+  border-radius: 2px;
+  transform: rotate(-3deg);
+  background: linear-gradient(90deg, var(--crimson), transparent);
+}
+
+.hero__cta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 26px;
+  margin-top: 8px;
+}
+
+.video-link {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-weight: 500;
+  font-size: 1.05rem;
+}
+.video-link__btn {
+  display: grid;
+  place-items: center;
+  width: 62px;
+  height: 62px;
+  border: 1.5px solid var(--wine-dark);
+  border-radius: 50%;
+  color: var(--wine-dark);
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+.video-link:hover .video-link__btn {
+  background: var(--wine-dark);
+  color: #fff;
+}
+
+/* ---------- FEATURES BAR ---------- */
+.features {
+  position: absolute;
+  z-index: 8;
+  left: 11.8%;
+  bottom: 4.5%;
+  width: 68%;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  align-items: center;
+  padding: 20px 14px;
+  border-radius: 30px;
+  background: rgba(255, 240, 240, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 18px 40px rgba(110, 10, 45, 0.16);
+}
+.features li {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  font-size: 0.98rem;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--ink);
+}
+.features li + li {
+  border-left: 1px solid rgba(150, 50, 80, 0.25);
+}
+
+/* ---------- VIDEO DIALOG ---------- */
+.video-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(92vw, 900px);
+  padding: 0;
+  border: 0;
+  border-radius: 20px;
+  background: #000;
+  overflow: hidden;
+}
+.video-dialog::backdrop {
+  background: rgba(42, 15, 28, 0.7);
+}
+.video-dialog video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #000;
+}
+.video-dialog__close {
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  z-index: 1;
+  font-size: 2rem;
+  line-height: 1;
+  color: #fff;
+}
+
+/* ---------- entrance animation (handled by GSAP in main.ts) ---------- */
+.reveal {
+  opacity: 0; /* GSAP fades it in; avoids a flash before JS runs */
+}
+
+/* ================= RESPONSIVE ================= */
+@media (min-width: 1001px) and (max-width: 1250px) {
+  /* keep the whole photo on screen (your -12% offset pushes it off the edge here) */
+  .hero__woman {
+    right: -3%;
+    width: 62%;
+    object-position: center bottom;
+  }
+  /* let both buttons sit on one line */
+  .hero__content {
+    width: 52vw;
+  }
+  .hero__cta {
+    gap: 18px;
+  }
+  .btn--wine {
+    padding: 18px 26px;
+    font-size: 1.05rem;
+  }
+}
+
+@media (max-width: 1250px) {
+  .nav__link {
+    padding: 12px 16px;
+  }
+  .features li {
+    font-size: 0.88rem;
+    gap: 10px;
+  }
+  .features li svg {
+    width: 30px;
+    height: 30px;
+  }
+}
+
+@media (max-width: 1000px) {
+  .menu-toggle {
+    display: flex;
+  }
+  .header__actions .btn {
+    display: none;
+  }
+  .logo span {
+    font-size: 2rem;
+  }
+
+  .nav {
+    position: absolute;
+    top: 100%;
+    left: var(--pad-x);
+    right: var(--pad-x);
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    padding: 14px;
+    margin: 0;
+    background: #fff4f2;
+    border-radius: 22px;
+    box-shadow: 0 16px 36px rgba(110, 10, 45, 0.18);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    transition:
+      opacity 0.2s ease,
+      transform 0.2s ease,
+      visibility 0.2s;
+  }
+  .nav.is-open {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+  .nav__link {
+    text-align: center;
+  }
+  .nav__link.is-active::after {
+    display: none;
+  }
+
+  .hero {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    padding-bottom: 28px;
+  }
+
+  .hero__content {
+    order: 1; /* text first (in the HTML the photo comes first) */
+    width: 100%;
+    align-items: flex-start;
+    padding: 120px var(--pad-x) 0;
+    text-align: left;
+  }
+  .hero__title {
+    font-size: clamp(2.4rem, 9vw, 4.4rem);
+  }
+  .hero__desc {
+    max-width: 34ch;
+  }
+  .hero__cta {
+    justify-content: flex-start;
+  }
+
+  .hero__stage {
+    order: 2;
+    position: relative;
+    inset: auto;
+    height: min(110vw, 760px);
+    margin-top: 20px;
+  }
+  .stage-shapes {
+    display: none; /* the photo fills the whole stage here */
+  }
+  .hero__woman {
+    top: 0;
+    right: 0;
+    left: auto;
+    bottom: auto;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 68% 12%;
+    /* fade the top edge into the page instead of the left edge */
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 20%);
+    mask-image: linear-gradient(180deg, transparent 0, #000 20%);
+  }
+
+  /* silk + marble follow the (shorter) image area, not the whole tall hero */
+  .bg-silk {
+    top: auto;
+    height: 55%;
+  }
+  .bg-marble {
+    height: 90px;
+  }
+  .petal--2,
+  .petal--3,
+  .petal--4 {
+    display: none;
+  }
+
+  .features {
+    order: 3;
+    position: relative;
+    inset: auto;
+    width: auto;
+    margin: -34px 16px 0;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px 0;
+    padding: 22px 12px;
+  }
+  .features li:nth-child(3) {
+    border-left: 0;
+  }
+  .features li {
+    justify-content: flex-start;
+    padding-inline: 12px;
+  }
+}
+
+@media (max-width: 520px) {
+  .logo span {
+    font-size: 1.7rem;
+  }
+  .logo svg {
+    width: 42px;
+    height: 38px;
+  }
+  .tag {
+    font-size: 0.95rem;
+    padding: 10px 18px;
+  }
+  .btn--wine {
+    padding: 18px 28px;
+    font-size: 1.05rem;
+  }
+  .features li {
+    font-size: 0.8rem;
+    gap: 8px;
+  }
+  .features li svg {
+    width: 26px;
+    height: 26px;
+  }
+  .hero__stage {
+    height: 120vw;
+  }
+  .hero__woman {
+    object-position: 72% 10%;
+  }
+}
+
+@media (max-width: 380px) {
+  .header {
+    gap: 12px;
+    padding-block: 20px;
+  }
+  .header__actions {
+    gap: 14px;
+  }
+  .icon-btn svg {
+    width: 24px;
+    height: 24px;
+  }
+  .logo {
+    gap: 8px;
+  }
+  .logo svg {
+    width: 34px;
+    height: 31px;
+  }
+  .logo span {
+    font-size: 1.45rem;
+  }
+  .hero__content {
+    padding-top: 100px;
+  }
+  .hero__title .script {
+    font-size: 1.3em;
+  }
+  .features li {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+}
+
+
+/* ================================================================
+   Hero helpers  –  performance
+   ================================================================ */
+.hero__marker {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 60%;
+  pointer-events: none;
+  visibility: hidden;
+}
+.hero.is-offscreen .petal {
+  animation-play-state: paused;
+}
+@media (min-width: 1001px) {
+  .hero__woman,
+  .stage-shapes {
+    will-change: transform;
+  }
+}

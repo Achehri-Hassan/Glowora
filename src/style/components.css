@@ -1,0 +1,76 @@
+/* ================================================================
+   SHARED COMPONENTS  –  used by more than one section
+   buttons, pills, script text, floating petals
+   ================================================================ */
+/* ---------- BUTTONS ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 500;
+  border-radius: 999px;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn--outline {
+  padding: 15px 26px;
+  font-size: 1.05rem;
+  color: var(--ink);
+  border: 1.5px solid var(--wine-dark);
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.btn--wine {
+  padding: 22px 36px;
+  font-size: 1.2rem;
+  color: #fff;
+  background: linear-gradient(180deg, #8a1236, #62092a);
+  box-shadow: 0 14px 28px rgba(110, 10, 45, 0.35);
+}
+.btn--wine:hover {
+  box-shadow: 0 18px 34px rgba(110, 10, 45, 0.45);
+}
+
+
+/* petals */
+.petal {
+  position: absolute;
+  z-index: 5;
+  rotate: var(--r, 0deg);
+  animation: drift var(--t, 7s) ease-in-out var(--delay, 0s) infinite;
+  filter: drop-shadow(0 6px 8px rgba(120, 10, 45, 0.25));
+}
+
+@keyframes drift {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 6px -14px;
+  }
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 22px;
+  font-weight: 500;
+  font-size: 1.05rem;
+  color: var(--wine-dark);
+  border: 1.5px solid #f3b3c1;
+  border-radius: 999px;
+  background: rgba(255, 238, 241, 0.9);
+}
+.script {
+  font-family: var(--script);
+  font-weight: 400;
+  letter-spacing: 0;
+  color: #e83a6e;
+}

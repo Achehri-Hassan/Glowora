@@ -1,0 +1,340 @@
+/* ================================================================
+   SHOP SECTION
+   ================================================================ */
+.shop {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  padding: clamp(70px, 9vw, 130px) var(--pad-x) clamp(60px, 7vw, 100px);
+  background:
+    radial-gradient(60% 40% at 50% 0%, #fff 0%, transparent 70%),
+    linear-gradient(180deg, #fff9f9 0%, #fff4f4 100%);
+}
+.shop__inner {
+  position: relative;
+  z-index: 2;
+  max-width: 1500px;
+  margin-inline: auto;
+}
+
+/* ---------- decorative rose + petals ---------- */
+.shop__flower {
+  position: absolute;
+  z-index: 1;
+  top: clamp(20px, 4vw, 70px);
+  right: -3%;
+  width: clamp(130px, 16vw, 280px);
+  pointer-events: none;
+}
+.shop__flower-float {
+  will-change: transform;
+}
+.shop__rose {
+  width: 100%;
+  height: auto;
+}
+.shop__petals {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+.shop__petals .petal-fall {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 26px;
+  height: 34px;
+  opacity: 0;
+  will-change: transform;
+}
+
+/* ---------- heading ---------- */
+.shop__head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.shop__ornament {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: min(460px, 70%);
+}
+.shop__ornament span {
+  flex: 1;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, var(--crimson));
+}
+.shop__ornament span:last-child {
+  background: linear-gradient(270deg, transparent, var(--crimson));
+}
+.shop__title {
+  margin-top: 6px;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(2.2rem, 5vw, 4.6rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--wine-dark);
+}
+.shop__title .script {
+  font-family: var(--script);
+  font-weight: 400;
+  font-size: 1.15em;
+  letter-spacing: 0;
+  color: #ee4a7d;
+  white-space: nowrap;
+}
+.shop__sub {
+  margin-top: 10px;
+  font-size: clamp(1rem, 1.5vw, 1.35rem);
+  color: #4d3a42;
+}
+
+/* ---------- filter chips ---------- */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  margin: clamp(26px, 3vw, 40px) 0;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 30px;
+  font-weight: 500;
+  font-size: 1.05rem;
+  color: var(--wine-dark);
+  border: 1.5px solid #f3b9c6;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.7);
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    transform 0.2s ease,
+    box-shadow 0.25s ease;
+}
+.chip:hover {
+  transform: translateY(-2px);
+  border-color: var(--crimson);
+}
+.chip.is-active {
+  color: #fff;
+  border-color: transparent;
+  background: linear-gradient(180deg, #9a1a42, #6d0c2b);
+  box-shadow: 0 10px 22px rgba(110, 10, 45, 0.3);
+}
+
+/* ---------- product grid ---------- */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(16px, 2.4vw, 34px);
+}
+.product[hidden] {
+  display: none;
+}
+.product {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 0 0 22px;
+  border: 1.5px solid #f6cdd6;
+  border-radius: 30px;
+  background: linear-gradient(180deg, #fff 0%, #fff6f7 100%);
+  box-shadow: 0 14px 34px rgba(160, 40, 80, 0.1);
+  overflow: hidden;
+  transition:
+    transform 0.35s ease,
+    border-color 0.35s ease;
+  cursor: pointer;
+}
+
+
+
+.product__media {
+  position: relative;
+  aspect-ratio: 1 / 0.82;
+  overflow: hidden;
+  background: radial-gradient(80% 80% at 50% 45%, #ffe3e8 0%, #ffeef0 60%, #fff6f7 100%);
+}
+.product__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+
+.product:hover .product__media img {
+  transform: scale(1.03);
+}
+
+
+.wish {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  color: var(--crimson);
+  background: rgba(255, 255, 255, 0.75);
+  transition: transform 0.2s ease;
+}
+.wish:hover {
+  transform: scale(1.12);
+}
+.wish svg {
+  fill: transparent;
+  stroke: currentColor;
+  transition: fill 0.2s ease;
+}
+.wish[aria-pressed="true"] svg {
+  fill: currentColor;
+}
+
+.product__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 16px 22px 0;
+}
+.rating {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.95rem;
+  color: #6b5560;
+}
+.rating strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+.stars {
+  display: flex;
+  gap: 2px;
+  color: #f5a623;
+}
+.stars svg {
+  width: 17px;
+  height: 17px;
+  fill: currentColor;
+}
+.product__name {
+  margin-top: 8px;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+.product__desc {
+  margin-top: 4px;
+  font-size: 0.97rem;
+  color: #7a6670;
+}
+.price {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 12px 0 16px;
+}
+.price__now {
+  font-size: 1.7rem;
+  font-weight: 700;
+  color: #c3134b;
+}
+.price__old {
+  font-size: 1rem;
+  color: #9b8a91;
+  text-decoration: line-through;
+}
+.add-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  margin-top: auto;
+  padding: 15px 20px;
+  font-weight: 500;
+  font-size: 1.05rem;
+  color: #fff;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #8a1236, #62092a);
+  box-shadow: 0 10px 22px rgba(110, 10, 45, 0.28);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.3s ease;
+}
+.add-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px rgba(110, 10, 45, 0.4);
+}
+
+.shop__more {
+  display: flex;
+  justify-content: center;
+  margin-top: clamp(28px, 3vw, 44px);
+}
+.btn--more {
+  padding: 16px 40px;
+  font-size: 1.1rem;
+  background: #fff;
+}
+.btn--more:hover {
+  color: #fff;
+  background: var(--wine-dark);
+}
+
+/* ---------- shop responsive ---------- */
+@media (max-width: 1100px) {
+  .product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  .shop__flower {
+    width: 110px;
+    top: 10px;
+    right: -30px;
+    opacity: 0.9;
+  }
+  .shop__title .script {
+    display: block;
+  }
+  .filters {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    margin-inline: calc(var(--pad-x) * -1);
+    padding: 6px var(--pad-x) 14px;
+    scrollbar-width: none;
+  }
+  .filters::-webkit-scrollbar {
+    display: none;
+  }
+  .chip {
+    flex: none;
+    padding: 12px 22px;
+    font-size: 0.98rem;
+  }
+  .product-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+.shop__flower,
+.shop__flower-float,
+.shop__rose {
+  will-change: transform;
+}
