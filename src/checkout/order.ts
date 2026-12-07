@@ -7,7 +7,7 @@ import type { CartItem } from '../data/cart-storage';
 
 /* ----- settings ----- */
 // Your WhatsApp number: digits only, with the country code and no "+" (this is the number in the Contact section).
-export const WHATSAPP_NUMBER = '212612345678';
+export const WHATSAPP_NUMBER = '212648767954';
 // Optional: a form service / API that receives every order as JSON (Formspree, your own server...).
 // Left empty, the order is confirmed through the WhatsApp message only.
 export const ORDER_ENDPOINT = '';

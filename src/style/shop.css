@@ -2,6 +2,7 @@
    SHOP SECTION
    ================================================================ */
 .shop {
+  margin-top: -20px;
   position: relative;
   overflow: hidden;
   isolation: isolate;
